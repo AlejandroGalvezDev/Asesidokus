@@ -6,7 +6,7 @@ Cada caso se genera de forma procedural y se verifica con un solver antes de mos
 
 ## Temáticas
 
-El proyecto cuenta con 17 temáticas, incluida **Dragon Ball — El Misterio de las Siete Bolas**, con personajes, escenarios y elementos inspirados en el universo del anime.
+El proyecto cuenta con 22 temáticas, incluida **Navidad 🎄**, con Noel, Blanca, Rodolfo, Estrella y Turrón el gato entre sus invitados, además de **Dragon Ball — El Misterio de las Siete Bolas** y otras temáticas con personajes, escenarios y elementos propios.
 
 ## Cómo se juega
 
@@ -36,7 +36,9 @@ css/styles.css              diseño visual
 js/engine.js                motor y solver
 js/generator.js             generación procedural de casos
 js/themes.js                catálogo de los 16 temas originales
-js/theme-dragon-ball.js     temática adicional de Dragon Ball (tema 17)
+js/theme-*.js               temáticas adicionales (Dragon Ball, Los Simpsons,
+                            Stranger Things, Stranger Things 2, Harry Potter
+                            y Navidad)
 js/phrasing.js              generación de frases y pistas
 js/app.js                   interfaz de la aplicación
 test/                       pruebas automáticas

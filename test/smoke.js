@@ -26,7 +26,7 @@ async function run() {
     window.document.body.appendChild(scriptEl);
   }
 
-  ["js/engine.js", "js/generator.js", "js/themes.js", "js/phrasing.js", "js/app.js"].forEach(loadScript);
+  ["js/engine.js", "js/generator.js", "js/themes.js", "js/theme-navidad.js", "js/phrasing.js", "js/app.js"].forEach(loadScript);
 
   // esperar a que el DOMContentLoaded listener de app.js se dispare
   window.document.dispatchEvent(new window.Event("DOMContentLoaded", { bubbles: true, cancelable: true }));
@@ -41,6 +41,7 @@ async function run() {
   const doc = window.document;
   assert(doc.querySelector(".picker-hero h1").textContent.includes("ASESIDOKU"), "la pantalla de inicio se renderiza");
   assert(doc.querySelectorAll(".theme-card").length >= 14, "hay al menos 14 tarjetas de caso");
+  assert([...doc.querySelectorAll(".theme-card h3")].some((h) => h.textContent.includes("Navidad 🎄")), "la plantilla Navidad 🎄 aparece en el selector de casos");
 
   // elegir dificultad "facil" para un tablero pequeño y rápido de resolver
   const facilChip = [...doc.querySelectorAll(".diff-chip")].find((b) => b.textContent.startsWith("Fácil"));
