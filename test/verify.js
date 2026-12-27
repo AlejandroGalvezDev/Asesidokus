@@ -339,4 +339,47 @@ try {
   console.log("⚠️  Verificación Dragon Ball omitida (jsdom no disponible):", e.message);
 }
 
+// -- Verificación adicional: tema Navidad 🎄 (cargado vía jsdom/vm,
+//    igual que en el navegador, porque usa 'window' en su IIFE) -------
+try {
+  const vm = require("vm");
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM("<!DOCTYPE html><body></body>", { url: "https://example.test/" });
+  const ctx = vm.createContext(dom.window);
+  const readAndRun = (p) => vm.runInContext(require("fs").readFileSync(p, "utf8"), ctx);
+  ["../js/engine.js","../js/generator.js","../js/themes.js",
+   "../js/theme-navidad.js","../js/phrasing.js"]
+    .forEach((p) => readAndRun(require("path").join(__dirname, p)));
+
+  const MB = dom.window.Murdoku;
+  const navTheme = MB.THEME_BY_ID && MB.THEME_BY_ID.navidad;
+  if (!navTheme) throw new Error("Tema Navidad no encontrado en THEME_BY_ID");
+  if (navTheme.name !== "Navidad 🎄") throw new Error("El tema Navidad no tiene el título esperado");
+  for (const expected of ["Noel", "Blanca", "Rodolfo", "Estrella", "Turrón"]) {
+    if (!navTheme.names.some(([name]) => name === expected)) {
+      throw new Error(`Falta ${expected} en el reparto de Navidad`);
+    }
+  }
+
+  let navOk = 0, navFail = 0;
+  for (const diff of ["facil", "media", "dificil", "experto"]) {
+    for (let t = 0; t < 8; t++) {
+      const puzzle = MB.generatePuzzle(navTheme, diff, "navidad-" + diff + "-" + t);
+      const problems = verifyPuzzle(puzzle);
+      puzzle.people.filter((person) => !person.isVictim)
+        .forEach((person) => MB.clueTextFor(puzzle, person)); // no debe lanzar
+      if (problems.length) {
+        navFail++;
+        console.log(`❌ Navidad ${diff}/${t}: ${problems.join("; ")}`);
+      } else {
+        navOk++;
+      }
+    }
+  }
+  console.log(`\n-- Navidad 🎄 (jsdom) -- OK: ${navOk}  Fallos: ${navFail}`);
+  failed += navFail;
+} catch (e) {
+  console.log("⚠️  Verificación Navidad omitida (jsdom no disponible):", e.message);
+}
+
 process.exit(failed > 0 ? 1 : 0);
