@@ -360,6 +360,15 @@ try {
       throw new Error(`Falta ${expected} en el reparto de Navidad`);
     }
   }
+  // Cada invitado tiene retrato propio y el archivo existe en el repo.
+  for (const [name] of navTheme.names) {
+    const portrait = navTheme.portraits && navTheme.portraits[name];
+    if (!portrait) throw new Error(`Falta el retrato de ${name} en Navidad`);
+    const portraitPath = require("path").join(__dirname, "..", portrait);
+    if (!require("fs").existsSync(portraitPath)) {
+      throw new Error(`No existe el archivo de retrato de ${name}: ${portrait}`);
+    }
+  }
 
   let navOk = 0, navFail = 0;
   for (const diff of ["facil", "media", "dificil", "experto"]) {

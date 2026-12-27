@@ -6,7 +6,7 @@ Cada caso se genera de forma procedural y se verifica con un solver antes de mos
 
 ## Temáticas
 
-El proyecto cuenta con 22 temáticas, incluida **Navidad 🎄**, con Noel, Blanca, Rodolfo, Estrella y Turrón el gato entre sus invitados, además de **Dragon Ball — El Misterio de las Siete Bolas** y otras temáticas con personajes, escenarios y elementos propios.
+El proyecto cuenta con 22 temáticas, incluida **Navidad 🎄**, con Noel, Blanca, Rodolfo, Estrella y Turrón el gato entre sus invitados —cada uno con su retrato propio según su nombre—, además de **Dragon Ball — El Misterio de las Siete Bolas** y otras temáticas con personajes, escenarios y elementos propios.
 
 ## Cómo se juega
 

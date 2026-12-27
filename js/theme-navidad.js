@@ -3,14 +3,24 @@
  * Plantilla navideña construida a partir del caso «Murdoku del
  * domingo»: Noel, Blanca, Rodolfo y Estrella encabezan la lista
  * de invitados, con Turrón, el gato de la casa, también en el
- * reparto. Como el resto de temas adicionales, es puro contenido:
- * el motor genera el tablero y las pistas, y garantiza una única
- * solución sea cual sea la dificultad.
+ * reparto. Cada invitado tiene su retrato propio en
+ * assets/portraits/Navidad/, ilustrado según su nombre. Como el
+ * resto de temas adicionales, es puro contenido: el motor genera
+ * el tablero y las pistas, y garantiza una única solución sea
+ * cual sea la dificultad.
  */
 (function (root) {
   "use strict";
   const M = root.Murdoku;
   if (!M || !Array.isArray(M.THEMES)) return;
+
+  const PORTRAIT_DIR = "assets/portraits/Navidad/";
+  const portraits = {};
+
+  function P(name, gender, file) {
+    portraits[name] = PORTRAIT_DIR + file;
+    return [name, gender];
+  }
 
   function F(id, label, icon, occupiable) {
     return { id, label, icon, occupiable: !!occupiable };
@@ -51,11 +61,22 @@
       F("campana_navidad", "campana navideña", "🔔", false),
     ],
     names: [
-      ["Noel", "m"], ["Blanca", "f"], ["Rodolfo", "m"], ["Estrella", "f"],
-      ["Nicolás", "m"], ["Clara", "f"], ["Gaspar", "m"], ["Melchor", "m"],
-      ["Baltasar", "m"], ["Aurora", "f"], ["Gabriel", "m"], ["Belén", "f"],
-      ["Gloria", "f"], ["Turrón", "m"],
+      P("Noel", "m", "noel.webp"),       // Papá Noel con un regalo
+      P("Blanca", "f", "blanca.webp"),   // pelo blanco como la nieve
+      P("Rodolfo", "m", "rodolfo.webp"), // el reno de la nariz roja
+      P("Estrella", "f", "estrella.webp"), // con la estrella del árbol
+      P("Nicolás", "m", "nicolas.webp"), // San Nicolás obispo
+      P("Clara", "f", "clara.webp"),     // Clara y su cascanueces
+      P("Gaspar", "m", "gaspar.webp"),   // Rey Mago con el incienso
+      P("Melchor", "m", "melchor.webp"), // Rey Mago con el oro
+      P("Baltasar", "m", "baltasar.webp"), // Rey Mago con la mirra
+      P("Aurora", "f", "aurora.webp"),   // auroras boreales
+      P("Gabriel", "m", "gabriel.webp"), // arcángel con lirio y trompeta
+      P("Belén", "f", "belen.webp"),     // con un belén en miniatura
+      P("Gloria", "f", "gloria.webp"),   // ángel cantando villancicos
+      P("Turrón", "m", "turron.webp"),   // el gato y su tableta de turrón
     ],
+    portraits,
   };
 
   if (!M.THEMES.some((t) => t.id === theme.id)) {
